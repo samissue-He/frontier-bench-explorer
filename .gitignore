@@ -1,0 +1,11 @@
+# Local session tracking (excluded from public upload)
+progress.md
+
+# Python & OS artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.DS_Store
+
+# Local evaluation scratch workspaces
+*-workspace/

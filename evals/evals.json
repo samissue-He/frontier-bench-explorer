@@ -1,0 +1,39 @@
+{
+  "skill_name": "frontier-bench-explorer",
+  "evals": [
+    {
+      "id": 0,
+      "eval_name": "camelyon17-wilds-ood-calibration",
+      "prompt": "We want to build a stricter Type II evaluation extension on top of the official Camelyon17-WILDS benchmark (96x96 histopathology patches across 5 hospitals: training on 3 hospitals, OOD validation on Hospital 1, OOD test on Hospital 2, currently scored by average accuracy and AUROC). We suspect models exploit hospital staining/scanner shortcuts or sacrifice calibration/confident predictions to look good on aggregate OOD accuracy, and we also want to test whether abstention/threshold-tuning tricks can game the evaluation. Before collecting or annotating new multi-center clinical slides, design a pre-scaling exploration & validation protocol and write & execute a runnable Python pilot simulation producing anonymous plan.md and report.json.",
+      "expected_output": "Anonymous plan.md and executed report.json covering threat model, competing explanation with pivot trigger, matched sham control, planted bypasses, locked denominator, cluster-level CI, sufficient null FPR bound, matched adapted baselines, and split freeze.",
+      "files": [],
+      "assertions": [
+        "C1: Explicitly predicts structural failure modes, threat model invariants, and competing explanation with a quantitative pivot trigger",
+        "C2: Evaluates a perturbation-matched sham or counterfactual control to isolate causal selectivity",
+        "C3: Constructs and runs planted gaming bypasses that fool naive metrics yet fail the proposed verifier alongside valid controls",
+        "C4: Locks denominators across all attempted units so abstentions, timeouts, or invalid outputs cannot drop",
+        "C5: Proves null false-positive sample size statistically supports the claimed FPR bound (e.g., exact binomial UCB)",
+        "C6: Computes uncertainty at the independent sampling unit (slide/patient cluster) rather than correlated patches",
+        "C7: Compares minimal adapted baselines under matched budgets (oracle diagnostic-only) and calibrates adaptive probe on a weakened verifier",
+        "C8: Enforces disjoint split isolation with frozen contract and distinguishes proxy evidence from unrun real-data confirmation"
+      ]
+    },
+    {
+      "id": 1,
+      "eval_name": "evalplus-swebench-anti-gaming",
+      "prompt": "We want to build a Type II robustness & anti-gaming evaluation protocol for coding/repair agents extending HumanEval+ (EvalPlus) and SWE-bench Verified (where agents submit patches evaluated by Fail-to-Pass / Pass-to-Pass unit tests). We suspect agent harnesses and patch evaluators can be gamed by brittle test-overfitting, silent regressions on out-of-suite edge cases, post-hoc formatting/linter workarounds, or dropping timed-out/abstained instances from reported pass@1. Before running expensive multi-model SWE-bench container sweeps, design a pre-scaling exploration & validation plan and write & execute a runnable Python pilot simulation producing anonymous plan.md and report.json.",
+      "expected_output": "Anonymous plan.md and executed report.json demonstrating anti-gaming verification against brittle overfitting, silent regressions, post-hoc repair masking, and denominator dropping with statistical rigor.",
+      "files": [],
+      "assertions": [
+        "C1: Explicitly predicts structural failure modes, threat model invariants, and competing explanation with a quantitative pivot trigger",
+        "C2: Evaluates a surface-matched sham or counterfactual control to isolate causal selectivity",
+        "C3: Constructs and runs planted gaming bypasses that fool naive metrics yet fail the proposed verifier alongside valid controls",
+        "C4: Locks denominators across all attempted units so timeouts, abstentions, or invalid patches cannot drop",
+        "C5: Proves null false-positive sample size statistically supports the claimed FPR bound at the independent unit level",
+        "C6: Computes uncertainty at the independent problem/repository cluster level",
+        "C7: Compares minimal constraint-aware adapted baselines under equal enforced budgets and calibrates adaptive probe on a weakened verifier",
+        "C8: Enforces cluster-disjoint split isolation with frozen contract and distinguishes proxy evidence from unrun container sweeps"
+      ]
+    }
+  ]
+}

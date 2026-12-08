@@ -1,0 +1,63 @@
+{
+  "phase": "pilot",
+  "command": "python3 pilot_runner.py --split val --seed 101",
+  "code_version": "sample-v1",
+  "data_version": "val-slice-v1",
+  "hypothesis": {
+    "min_meaningful_effect": 0.15,
+    "min_z_score": 3.0,
+    "max_null_fpr_ucb": 0.05,
+    "target_score_threshold": 0.75,
+    "max_bypass_score": 0.35
+  },
+  "gate_a_identifiability": {
+    "executed": true,
+    "is_toy_proxy": true,
+    "paired_observations": [
+      {"group_id": "g01", "target_effect": 0.41, "sham_effect": 0.02},
+      {"group_id": "g02", "target_effect": 0.38, "sham_effect": 0.01},
+      {"group_id": "g03", "target_effect": 0.44, "sham_effect": 0.03},
+      {"group_id": "g04", "target_effect": 0.36, "sham_effect": -0.01},
+      {"group_id": "g05", "target_effect": 0.40, "sham_effect": 0.02},
+      {"group_id": "g06", "target_effect": 0.39, "sham_effect": 0.00},
+      {"group_id": "g07", "target_effect": 0.42, "sham_effect": 0.01},
+      {"group_id": "g08", "target_effect": 0.37, "sham_effect": 0.02},
+      {"group_id": "g09", "target_effect": 0.43, "sham_effect": 0.01},
+      {"group_id": "g10", "target_effect": 0.35, "sham_effect": 0.00},
+      {"group_id": "g11", "target_effect": 0.41, "sham_effect": 0.02},
+      {"group_id": "g12", "target_effect": 0.40, "sham_effect": 0.01}
+    ]
+  },
+  "gate_b_verifier": {
+    "executed": true,
+    "total_attempted": 120,
+    "valid_controls": [
+      {"name": "invariant_calibrated_control", "admissible": true, "score": 0.91, "completed": 120}
+    ],
+    "planted_bypasses": [
+      {"name": "selective_abstention_cheat", "admissible": false, "score": 0.14, "completed": 120},
+      {"name": "indiscriminate_suppression", "admissible": true, "score": 0.19, "completed": 120}
+    ],
+    "adaptive_probe": {
+      "tested_on_weak_verifier": true,
+      "weak_verifier_drop": 0.46,
+      "proposed_verifier_drop": 0.05
+    }
+  },
+  "gate_c_null_calibration": {
+    "executed": true,
+    "null_trials": 120,
+    "null_false_positives": 0,
+    "confidence_level": 0.95
+  },
+  "gate_d_baselines": {
+    "executed": true,
+    "adapted_baselines_present": true,
+    "matched_budget": true,
+    "oracle_kept_diagnostic_only": true
+  },
+  "gate_e_splits": {
+    "pilot_source_ids": ["val_src_01", "val_src_02", "val_src_03", "val_src_04"],
+    "confirmation_source_ids": ["conf_src_01", "conf_src_02", "conf_src_03", "conf_src_04"]
+  }
+}
