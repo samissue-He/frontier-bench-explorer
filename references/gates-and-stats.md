@@ -4,9 +4,10 @@ Read this reference before implementing pilot verification scripts or running `s
 
 ## Table of Contents
 1. [The 5 Hard Gates (A–E)](#the-5-hard-gates-ae)
-2. [Statistical Recipes](#statistical-recipes)
-3. [Denominator-Locking Rules](#denominator-locking-rules)
-4. [JSON Evidence Schema for `gate_checker.py`](#json-evidence-schema-for-gate_checkerpy)
+2. [Benchmark Metric Design Standards](#benchmark-metric-design-standards)
+3. [Statistical Recipes](#statistical-recipes)
+4. [Denominator-Locking Rules](#denominator-locking-rules)
+5. [JSON Evidence Schema for `gate_checker.py`](#json-evidence-schema-for-gate_checkerpy)
 
 ---
 
@@ -19,6 +20,17 @@ Read this reference before implementing pilot verification scripts or running `s
 | **C · Null Calibration & Variance** | Null false-positive rate (FPR) upper bound is within cap; uncertainty respects clustering. | Clopper-Pearson upper bound at 95% confidence exceeds `max_null_fpr_ucb` (note: $0/20$ null FPs has a one-sided 95% UCB of $\approx 0.139$, so 20 trials cannot certify a $1\%$ cap!). | Too few independent groups/seeds to bound effect variance within practical precision. |
 | **D · Baseline Fairness** | Comparisons include minimal constraint-aware adaptations under matched budgets. | Claimed superiority relies only on unconstrained legacy baselines that trivially break feasibility, or budgets (queries, tuning grid points, utility loss) are mismatched without explicit trade-off framing. | Adapted baseline grid incomplete. |
 | **E · Selection Leakage & Freeze** | Validation/pilot data is disjoint from confirmation data by shared source/trajectory/template; confirmation runs against a frozen contract hash. | Any overlap in source IDs/trajectories between pilot and confirmation splits; or confirmation config hash differs from the Phase 3 frozen hash (meaning confirmation peeked and mutated the design). | Missing split manifest or freeze hash when claiming Phase 4 confirmation. |
+
+---
+
+## Benchmark Metric Design Standards
+
+You do **not** need to define a large number of metrics, but **every metric you declare** must satisfy all four standards below:
+
+1. **Avoid Hard `0`/`1` Binary Labels Alone**: Binary pass/fail indicators collapse partial progress, failure severity, and boundary risk into a step function. Use hard binary constraints only for **non-negotiable admissibility invariants** (e.g., schema/safety violations that disqualify or penalize a unit), not as the sole quality score.
+2. **Continuous Evaluation**: Define continuous (or fine-grained graded) scoring functions—such as proper scoring rules, calibrated margins, distance/drift curves, or graded partial-credit rubrics—so small improvements and gradual degradations are observable without threshold cliff artifacts.
+3. **High Discriminative Power**: Verify on pilot data that the metric spans a meaningful dynamic range across tiers (weak baseline vs. adapted baseline vs. strong model vs. planted bypass) rather than compressing distinct systems into a tight band where rankings flip under sampling noise.
+4. **Short-Term Saturation Resistance**: Stress-test whether simple prompt engineering, surface heuristics, post-hoc formatting, or minimal tuning can quickly push the metric near its ceiling. A benchmark metric that saturates rapidly loses research signal; ensure substantial, genuine headroom remains.
 
 ---
 

@@ -66,6 +66,9 @@ These abstracted, domain-general patterns show how to turn a preliminary researc
 ---
 
 ## Quick Anti-Pattern Checklist (Reject on Sight)
+- Relying solely on coarse hard `0`/`1` binary pass/fail labels that hide severity, margins, and partial progress.
+- Adding a bloated list of redundant metrics instead of keeping a parsimonious set where every metric satisfies continuous evaluation, high discrimination, and short-term saturation resistance.
+- Keeping metrics with narrow dynamic range (all methods cluster together) or low ceiling headroom (trivially saturated via prompt tweaks or short hill-climbing).
 - Comparing only against an unadapted legacy baseline without building a minimally adapted fair competitor.
 - Tuning hyperparameters on the same test/oracle signal used for final ranking without a disjoint validation split.
 - Reporting $0/20$ false positives as "zero false positive rate" without computing the Clopper-Pearson upper confidence bound.

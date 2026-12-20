@@ -19,6 +19,16 @@ Every phase transition must end with an explicit status for the artifact:
 - **`INCONCLUSIVE`** — Signal is noisy, confidence intervals cross zero/minimum effect, or sample size is underpowered.
 - **`UNRUN`** — Required pilot script or witness was not executed (e.g., no compute/model access yet). **Blocks** claiming empirical confirmation; clearly separate *designed protocol* from *verified evidence*.
 
+## Benchmark Metric Design Requirements
+
+Every benchmark metric you define must obey strict design discipline—**you do not need many metrics, but every metric you do include must earn its place**:
+1. **No Hard 0/1 Binary Labels Alone**: Do not reduce evaluation to coarse binary `0`/`1` pass/fail labels. Hard binary cutoffs hide partial progress, failure severity, calibration/margin quality, and headroom.
+2. **Continuous Evaluation**: Prefer continuous (or fine-grained graded) scoring functions that reflect decision margins, error magnitude, or smooth degradation under stress rather than brittle step-function thresholds.
+3. **High Discriminative Power**: Each metric must exhibit a wide, informative dynamic range that cleanly separates strong systems, adapted baselines, weak models, and planted bypasses—avoid metrics where distinct methods cluster in a narrow band.
+4. **Short-Term Saturation Resistance**: Metrics must be hard to hill-climb or saturate in the short term via prompt tricks, surface heuristics, post-hoc formatting, or light fine-tuning, preserving real headroom for substantive methodological advances.
+
+> **Parsimony Rule**: Prefer 1–3 sharp, continuous, high-discrimination, saturation-resistant metrics over a sprawling checklist of weak or redundant indicators. If a candidate metric fails any of the requirements above, drop or redesign it before Phase 2.
+
 ---
 
 ## Workflow
@@ -33,7 +43,7 @@ Before designing datasets or metrics, establish why existing evaluations fail in
 4. **Alternative Explanation & Pivot Trigger**: Name the strongest competing explanation (e.g., generic variance shrinkage, prompt/format sensitivity, data mismatch) and state **what empirical result would force you to abandon or pivot** the hypothesis.
 
 ### Phase 1: Minimal Probe & Anti-Gaming Design
-Before collecting a large benchmark, design minimal probes to stress-test both the phenomenon and the verifier:
+Before collecting a large benchmark, design minimal probes and **continuous, high-discrimination, saturation-resistant metrics** (avoiding hard `0`/`1`-only labels) to stress-test both the phenomenon and the verifier:
 1. **Counterfactual & Sham Controls**: Pair target probes with matched sham/control runs (e.g., identical jump magnitude without the target mechanism, or valid boundary-preserving counterparts) so causal selectivity can be measured directly via difference-in-differences rather than raw averages.
 2. **Planted Trivial Bypasses (Red-Teaming Your Own Verifier)**: Construct at least two deliberately degenerate baselines that attempt to game naive metrics:
    - *Suppression / Refusal Bypass* (e.g., silencing outputs or indiscriminately blocking triggers while wrecking downstream utility on high-confidence inputs);
