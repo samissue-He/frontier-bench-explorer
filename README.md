@@ -89,6 +89,7 @@ Phase 4: Sealed Confirmation (single-pass run on fresh held-out split; is_toy_pr
 
 ### Key Features
 - **Two Executable Witnesses**: Refuses to treat prose checklists as validation; requires runnable pilot evidence separating target failure from matched sham controls and rejecting planted cheats.
+- **Disciplined Benchmark Metric Design**: Rejects hard `0`/`1`-only scoring and metric bloat; allows a parsimonious set of metrics, but requires every declared metric to provide **continuous evaluation**, **high discriminative power**, and **short-term saturation resistance**.
 - **Zero-Dependency Gate Validator (`scripts/gate_checker.py`)**: Pure Python 3.10+ stdlib verifier checking clustered bootstrap CIs, exact Clopper-Pearson upper confidence bounds, denominator integrity, baseline fairness, and contract-hash freezes.
 - **Cross-Domain Generality**: Built for clinical/scientific OOD shift, code/agent evaluation, calibration, safety, unlearning, watermarking, and mechanistic probing.
 - **Strict Epistemic Discipline**: Toy/synthetic simulations are explicitly distinguished from real-model confirmation (`UNRUN` until executed on target systems; `is_toy_proxy=true` is automatically rejected in Phase 4 confirmation).
@@ -104,7 +105,7 @@ frontier-bench-explorer/
 ├── LICENSE                           # MIT License
 ├── README.md                         # English documentation
 ├── README.zh-CN.md                   # Simplified Chinese documentation
-├── SKILL.md                          # Core agent skill workflow & outcome contracts (72 lines)
+├── SKILL.md                          # Core agent skill workflow, metric design requirements & outcome contracts
 ├── evals/
 │   └── evals.json                    # Cross-domain evaluation prompts & tool-agnostic criteria
 ├── examples/
